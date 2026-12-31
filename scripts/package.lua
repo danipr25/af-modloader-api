@@ -6,7 +6,7 @@ Usage: lua scripts/package.lua
 Run it from the repository root.
 
 Builds dist\<id>-<version>.zip. The zip holds one folder, <id>\, with the contents of mod\ and the LICENSE.
-To install it, extract the zip into <game>\mods. The id and the version are read from mod\mod.json.
+To install it, extract the zip into ue4ss\Mods. The id and the version are read from mod\mod.json.
 Stops if dist\ already holds anything else than that zip, so a release never carries stray files. Delete dist\ first.]]
 
 local SOURCE = "mod"
@@ -102,7 +102,7 @@ run(TAR .. ' -a -c -f "' .. zipPath .. '" -C "' .. STAGE .. '" "' .. id .. '"', 
 run('rmdir /S /Q "' .. STAGE .. '"', "removing the staging folder")
 staged = false
 
--- The zip must hold <id>/mod.json, or the mod would not load after extracting it into <game>\mods, and the LICENSE.
+-- The zip must hold <id>/mod.json, or the mod would not load after extracting it into ue4ss\Mods, and the LICENSE.
 local entries = {}
 for _, entry in ipairs(listing(TAR .. ' -tf "' .. zipPath .. '"')) do
   entries[entry] = true

@@ -304,7 +304,7 @@ local built
 local function setupMod(extra)
   reg = registry.new({
     selfId = "af-modloader-api",
-    version = "0.1.4",
+    version = "0.1.5",
     log = function(text)
       fake.logs[#fake.logs + 1] = text
     end,

@@ -16,7 +16,7 @@ The game keeps each playthrough as a "world" with several save slots (manual sav
 | Load another slot of the same world | The same `WorldTitleName` |
 | `NewGameName` after loading a world | Keeps the last new game's name, so it cannot tell worlds apart |
 
-- `WorldTitleName` is UTF-8: a world named with `ñú` gave the bytes `C3 B1 C3 BA`, and the escaped key `~C3~B1~C3~BA_2610216118` opened, wrote and read back a file in `mods\.data`.
+- `WorldTitleName` is UTF-8: a world named with `ñú` gave the bytes `C3 B1 C3 BA`, and the escaped key `~C3~B1~C3~BA_2610216118` opened, wrote and read back a file in the data folder (`AF.dataDir`).
 - `ExecuteWithDelay` followed by `ExecuteInGameThread` runs.
 - `os.rename` onto an existing file fails ("File exists"); `os.remove` followed by `os.rename` works.
 

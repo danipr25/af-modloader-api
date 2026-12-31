@@ -2,6 +2,12 @@
 
 All notable changes to AF Mod Loader API. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). While the version is 0.x, a patch version fixes things or adds functions without breaking mods, and a minor version may break them and says how here.
 
+## [0.1.5] - 2026-12-31
+
+- The install guide and `scripts/dev-install.lua` use UE4SS's `Mods` folder (`ue4ss\Mods`), where AF Mod Loader looks from version 0.1.5 on. The mod still loads from `<game>\mods`.
+- If UE4SS starts the mod by itself (an `enabled.txt` or a line in `mods.txt`), it now says in the log what to delete instead of failing with a Lua error.
+- The template has the same check, and its guide uses the new folder.
+
 ## [0.1.4] - 2026-10-24
 
 Additions:
