@@ -9,13 +9,15 @@ Run it from the repository root, with the game closed.
 
   game folder        Alchemy Factory install folder. Default: the AF_GAME_DIR environment variable, then
                      C:\Program Files (x86)\Steam\steamapps\common\Alchemy Factory
-  --with-template    Also copy the template mod (template/my-mod) into <game>\mods\my-mod
-  --remove-template  Remove <game>\mods\my-mod (and nothing else), then stop
+  --with-template    Also copy the template mod (template/my-mod) into ue4ss\Mods\my-mod
+  --remove-template  Remove my-mod from ue4ss\Mods and from the old <game>\mods (and nothing else), then stop
   --force            Replace or remove a my-mod folder whose scripts/main.lua differs from template/my-mod
                      (it may hold your own edits). A folder whose mod.json id is not the expected one is never touched.
 
-It replaces <game>\mods\af-modloader-api with the contents of mod/. UE4SS and AF Mod Loader must already be
-installed (the loader's own scripts/dev-install.lua does that). It does not touch any other mod.]]
+It replaces <game>\AlchemyFactory\Binaries\Win64\ue4ss\Mods\af-modloader-api with the contents of mod/, and removes
+the copies older dev installs left in <game>\mods. UE4SS and AF Mod Loader (newer than 0.1.4: older ones do not look
+in ue4ss\Mods) must already be installed (the loader's own scripts/dev-install.lua does that). It does not touch any
+other mod.]]
 
 local STEAM_DEFAULT = "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Alchemy Factory"
 local GAME_EXES = { "AlchemyFactory-Win64-Shipping.exe", "AlchemyFactory.exe" }
@@ -94,7 +96,7 @@ local function checkRemovable(modsDir, folder, expectedId, sourceMain, force)
   end
 end
 
--- Removes <game>\mods\<folder> and checks that it is really gone (rmdir can fail half way and still report 0).
+-- Removes <mods folder>\<folder> and checks that it is really gone (rmdir can fail half way and still report 0).
 local function removeModFolder(modsDir, folder)
   local target = modsDir .. "\\" .. folder
   if not dirExists(target) then
@@ -145,36 +147,38 @@ for _, exe in ipairs(GAME_EXES) do
   end
 end
 
-local modsDir = gameDir .. "\\mods"
-assert(modsDir:lower():sub(-5) == "\\mods", "mods must go inside the game's mods folder")
-if not dirExists(modsDir) then
-  fail(modsDir .. " does not exist. Install AF Mod Loader first (scripts/dev-install.lua in af-modloader)")
-end
-local loaderDir = gameDir .. "\\AlchemyFactory\\Binaries\\Win64\\ue4ss\\Mods\\AFModLoader"
+local modsDir = gameDir .. "\\AlchemyFactory\\Binaries\\Win64\\ue4ss\\Mods"
+local oldModsDir = gameDir .. "\\mods" -- where AF Mod Loader 0.1.4 and earlier looked for mods
+local loaderDir = modsDir .. "\\AFModLoader"
 if not dirExists(loaderDir) then
   fail(
     "AF Mod Loader is not installed in " .. loaderDir .. ". Install it first (af-modloader: scripts/dev-install.lua)"
   )
 end
 
-if removeTemplate then
+-- Everything is checked before anything is removed.
+if removeTemplate or withTemplate then
   checkRemovable(modsDir, TEMPLATE_FOLDER, "my-mod", TEMPLATE_MAIN, force)
-  say("Removing the template mod from " .. modsDir)
+  checkRemovable(oldModsDir, TEMPLATE_FOLDER, "my-mod", TEMPLATE_MAIN, force)
+end
+if removeTemplate then
+  say("Removing the template mod")
   removeModFolder(modsDir, TEMPLATE_FOLDER)
+  removeModFolder(oldModsDir, TEMPLATE_FOLDER)
   say("Done.")
   os.exit(0)
 end
 
 checkRemovable(modsDir, API_FOLDER, "af-modloader-api", nil, force)
-if withTemplate then
-  checkRemovable(modsDir, TEMPLATE_FOLDER, "my-mod", TEMPLATE_MAIN, force)
-end
+checkRemovable(oldModsDir, API_FOLDER, "af-modloader-api", nil, force)
 removeModFolder(modsDir, API_FOLDER)
+removeModFolder(oldModsDir, API_FOLDER)
 copyModFolder(API_SOURCE, modsDir, API_FOLDER)
 
 if withTemplate then
   say("Adding the template mod (a folder called " .. TEMPLATE_FOLDER .. " that is already there is replaced)")
   removeModFolder(modsDir, TEMPLATE_FOLDER)
+  removeModFolder(oldModsDir, TEMPLATE_FOLDER)
   copyModFolder(TEMPLATE_SOURCE, modsDir, TEMPLATE_FOLDER)
 end
 

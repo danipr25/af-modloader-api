@@ -19,7 +19,7 @@ Verified: the console opens with `F10` and with the key left of `1` (`º` on a S
 
 ## How AF Mod Loader API uses this
 
-- The API turns the console on only when a mod other than the API added a command, and only if the player has not opted out with `{ "console": false }` in the file `af-modloader-api.json` in the `mods\.data` folder of the game. It decides once, at the first `ClientRestart` or the first `InitGameState`, when every mod has registered its commands, and checks again at each one until the console exists. Not verified in game yet.
+- The API turns the console on only when a mod other than the API added a command, and only if the player has not opted out with `{ "console": false }` in the file `af-modloader-api.json` in the `ue4ss\Mods\.data` folder. It decides once, at the first `ClientRestart` or the first `InitGameState`, when every mod has registered its commands, and checks again at each one until the console exists. Not verified in game yet.
 - Each command name is registered once with `RegisterConsoleCommandGlobalHandler`, plus once more for its all-uppercase form, which only answers "Commands are lowercase: type <name>". As a precaution (not a verified fact), the callback compares the first word of the line with its own name before answering.
 - Command names are lowercase `<namespace>.<name>` with a namespace of at least 3 characters, which avoids the short prefixes of the engine's console variables (pick a namespace from your mod name). `af.` is reserved for the API. Details in [api.md](api.md).
 
