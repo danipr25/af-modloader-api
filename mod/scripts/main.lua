@@ -1,6 +1,16 @@
 -- AF Mod Loader API: entrypoint. Mods use it with:
 --   local api = AF.require("af-modloader-api").use(AF)
 -- See docs/api.md for the contracts and every function.
+
+-- Without AF, UE4SS started this file on its own (enabled.txt or mods.txt) and nothing here can work.
+if not AF then
+  print(
+    "[AF Mod Loader API] UE4SS started this mod by itself, so this copy does nothing. AF Mod Loader starts it: delete "
+      .. "enabled.txt from the mod's folder, and its line in ue4ss\\Mods\\mods.txt if there is one.\n"
+  )
+  return
+end
+
 local catalogSections = require("catalog_sections")
 local commands = require("commands")
 local console = require("console")

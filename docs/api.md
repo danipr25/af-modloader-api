@@ -514,7 +514,7 @@ The API's own command. `af.help` lists every command with its mod and help text,
 
 Alchemy Factory ships without a developer console. When at least one mod (not counting the API) has added a command, the API turns it on once the game has started, and F10 or the key left of 1 opens it. Because it is Unreal's full developer console, it also accepts everything the engine does, not only the commands of mods: some of it can crash the game or change its settings.
 
-A player who does not want that creates the file `<game folder>\mods\.data\af-modloader-api.json`:
+A player who does not want that creates the file `<game folder>\AlchemyFactory\Binaries\Win64\ue4ss\Mods\.data\af-modloader-api.json`:
 
 ```json
 { "console": false }

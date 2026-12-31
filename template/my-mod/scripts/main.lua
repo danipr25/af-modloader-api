@@ -3,6 +3,15 @@
 -- a grid of clickable item tiles and a list) and one console command. See docs/api.md in af-modloader-api for
 -- everything the API offers.
 
+-- Without AF, UE4SS started this file on its own (enabled.txt or mods.txt) and nothing here can work.
+if not AF then
+  print(
+    "[My Mod] UE4SS started this mod by itself, so this copy does nothing. AF Mod Loader starts it: delete "
+      .. "enabled.txt from the mod's folder, and its line in ue4ss\\Mods\\mods.txt if there is one.\n"
+  )
+  return
+end
+
 local api = AF.require("af-modloader-api").use(AF)
 
 local ITEMS = { "GentianNectar", "Wood", "Clay", "Coal" } -- names of items in the game's data

@@ -10,9 +10,11 @@ You only need it when a mod asks for it. AF Mod Loader must be installed first.
 
 1. Close the game.
 2. Download `af-modloader-api-<version>.zip` from [Releases](https://github.com/danipr25/af-modloader-api/releases).
-3. Extract it into `<game>\mods`, so you get `<game>\mods\af-modloader-api\mod.json`.
+3. Extract it into UE4SS's `Mods` folder, `<game>\AlchemyFactory\Binaries\Win64\ue4ss\Mods` (the installer's **Open Mods folder** button opens it), so you get `ue4ss\Mods\af-modloader-api\mod.json`. Do not add an `enabled.txt`: AF Mod Loader starts the mod.
 
-To update, delete the old `<game>\mods\af-modloader-api` folder first, then extract the new zip. Data that mods keep in `<game>\mods\.data` stays.
+AF Mod Loader 0.1.4 and older only look in `<game>\mods`: update it first.
+
+To update, delete the old `af-modloader-api` folder first (in `ue4ss\Mods`, or in `<game>\mods` if you installed it there), then extract the new zip. Data that mods keep in `ue4ss\Mods\.data` stays.
 
 Every release lists the SHA-256 of its files in `SHA256SUMS.txt`, and GitHub Actions builds the files and attests them. To check a download, run `Get-FileHash -Algorithm SHA256 <file>` and compare, or use the [GitHub CLI](https://cli.github.com/):
 
@@ -23,7 +25,7 @@ gh attestation verify <file> --repo danipr25/af-modloader-api --signer-workflow 
 
 On its own it changes nothing in the game. It adds things only in memory while the game runs, never touches your saves and uses no network.
 
-**Console.** If a mod adds a console command, the API turns on Unreal Engine's developer console: F10, or the key left of 1. That console also accepts every engine command, and some of those can crash the game, so only use commands you understand. `af.help` lists the commands mods added. To keep the console off, create `<game>\mods\.data\af-modloader-api.json` with `{ "console": false }`.
+**Console.** If a mod adds a console command, the API turns on Unreal Engine's developer console: F10, or the key left of 1. That console also accepts every engine command, and some of those can crash the game, so only use commands you understand. `af.help` lists the commands mods added. To keep the console off, create `ue4ss\Mods\.data\af-modloader-api.json` with `{ "console": false }`.
 
 ## Make a mod
 
@@ -51,7 +53,7 @@ Needs Lua 5.4, StyLua 2.5.2 and Luacheck 1.2.0 on the PATH (how to install them 
 | Command | What it does |
 |---|---|
 | `lua scripts/check.lua` | Formatting, lint and tests. `--fix` applies the formatting. |
-| `lua scripts/dev-install.lua` | Copies `mod` into `<game>\mods\af-modloader-api`. `--with-template` also installs the template, and `--remove-template` removes it. The game must be closed. |
+| `lua scripts/dev-install.lua` | Copies `mod` into `ue4ss\Mods\af-modloader-api`. `--with-template` also installs the template, and `--remove-template` removes it. The game must be closed. |
 
 The game folder defaults to the Steam one. Pass another as the first argument or set `AF_GAME_DIR`.
 
